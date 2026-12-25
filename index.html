@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#102e31"><title>临安小坐 · 一席湖山</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1826;color:#fff1cb;font:clamp(15px,1.25vw,22px)/1.5 "Kaiti SC","STKaiti","Songti SC",serif;user-select:none}
+button{font:inherit;line-height:1.32;color:inherit;cursor:pointer;border:0;min-height:40px;background:none;transition:filter .15s,box-shadow .15s;touch-action:manipulation}
+button:hover:not(:disabled){filter:brightness(1.14);box-shadow:0 0 0 2px #ffe2a7}button:focus-visible{outline:3px solid #ee9745;outline-offset:3px}button:disabled{opacity:.52;cursor:default}
+main{position:relative;isolation:isolate;height:100dvh;overflow:hidden;background:#132a38}
+#world{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100vw,177.69dvh);aspect-ratio:1672/941}
+#map,#map canvas,#pins{position:absolute;inset:0;width:100%!important;height:100%!important}
+#map canvas{touch-action:none;cursor:crosshair}#pins{pointer-events:none}
+main:after{content:'';position:absolute;inset:0;box-shadow:inset 0 -8vh 9vh -5vh #061025b8;pointer-events:none;z-index:0}
+#top,.foot,aside,#dialog{position:absolute;z-index:1}#top{left:3%;right:3%;top:4%;display:flex;align-items:flex-start;gap:.55em;pointer-events:none}#top>*{pointer-events:auto}
+.brand{text-shadow:0 2px 3px #251916,0 0 10px #10213c;letter-spacing:.12em;margin-right:auto}.brand b{font-size:1.8em;font-weight:500}.seal{font-size:.55em;background:#a43824;border:1px solid #ebb78b;color:#ffedcf;padding:.14em .25em;border-radius:.22em;vertical-align:middle}
+.chip,.pin,.btn{border:1px solid #ddbc75b5;background:linear-gradient(155deg,#24514d,#102e37);box-shadow:inset 0 0 0 2px #09242960,0 .2em .6em #090e1960;border-radius:2em;padding:.55em 1em;white-space:nowrap;color:#fff1cb}
+.coin{display:inline-block;vertical-align:-.14em;width:1.12em;height:1.12em;background:linear-gradient(135deg,#ffe7a3,#b46f29);border:2px solid #f5cf75;border-radius:50%;margin-right:.4em}.coin:after{display:block;content:'';background:#433425;width:33%;height:33%;margin:33%}
+.pin{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);font-weight:bold;font-size:.97em;box-shadow:0 .25em .85em #1b140c98;animation:in .24s}
+.pin:after{content:'';position:absolute;left:48%;top:100%;border:.42em solid transparent;border-top-color:#f2cb88}
+.gold{background:linear-gradient(#fff1cb,#edc27d);color:#412913;border-color:#ffe8ad;box-shadow:inset 0 0 0 2px #aa702036,0 .2em .4em #0003}
+aside{right:3%;width:clamp(270px,24vw,390px);top:50%;transform:translateY(-43%);padding:1.3em 1.45em 1.45em;background:radial-gradient(ellipse at 40% 0%,#24544ef5,#0c2932f5 83%);border:1px solid #e5c48b;border-radius:2em .55em 2em .55em;box-shadow:inset 0 0 0 .22em #112e32,inset 0 0 0 .28em #dabc784a,0 .7em 2em #10182c78;max-height:72%;overflow:auto;scrollbar-width:thin}
+h1,h2,h3,p{margin:0}h2{font-size:1.52em;letter-spacing:.08em;font-weight:500}aside small{letter-spacing:.12em;color:#f2cf8d}p{margin:.62em 0;line-height:1.56}aside p{color:#f4ebd7;font-size:.95em}
+.rule{display:flex;align-items:center;gap:.4em;color:#f7d798;margin:.3em 0}.rule:before,.rule:after{content:'';height:1px;background:linear-gradient(90deg,transparent,#c7a162);flex:1}.rule:after{transform:rotate(180deg)}
+.bar{height:.36em;border-radius:.4em;background:#0004;margin:.4em 0 1em}.bar div{height:100%;border-radius:inherit;background:linear-gradient(90deg,#b28048,#ffe3a4)}
+.row,.line{display:flex;align-items:center;gap:.5em;flex-wrap:wrap;margin-top:.58em}.line{justify-content:space-between;border-bottom:1px solid #a4763b42;padding-bottom:.35em}.row button{flex:1}.btn{font-size:.96em}.minor{color:inherit;border:1px solid #bfa66999;background:#85734b12;box-shadow:none;padding:.5em .75em}
+.order{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:.58em .72em;border-radius:.55em;background:#071c254d;border:1px solid #a9916844;margin:.4em 0}
+.order.on{background:linear-gradient(110deg,#fff0cc,#e8c493);color:#553419}.order em{font-size:.81em;font-style:normal;opacity:.87}
+.foot{bottom:3.5%;left:3%;right:3%;display:flex;justify-content:center;pointer-events:none}#status{padding:.55em 1.7em;text-align:center;text-shadow:0 1px 2px #05131b;background:linear-gradient(90deg,transparent,#0c1a2bdc 12%,#0c1a2bdc 88%,transparent);max-width:94%}
+#dialog{inset:0;background:#07122585;display:grid;place-items:center;z-index:4;backdrop-filter:blur(3px)}#dialog:empty{display:none}
+#dialog.preview{background:transparent;backdrop-filter:none;justify-items:end;padding-right:3%}.preview .sheet{width:min(95%,23em)}.sheet{position:relative;max-height:91dvh;overflow:auto;width:min(92vw,32em);background:linear-gradient(110deg,#f3d8a5,#fff1d1 40%,#fae7c6);border:.4em double #9b6033;color:#4b301d;padding:1.55em 2em 1.8em;border-radius:1em .48em 1em .48em;box-shadow:0 1em 4em #0006;animation:in .22s;scrollbar-width:thin}
+.sheet h2{padding-right:1.5em}.sheet h3{margin-top:.7em;font-size:1.08em}.sheet p{font-size:.95em}.sheet small{color:#825939}.sheet .minor{border-color:#a2784f99}.x{position:absolute;right:.8em;top:.75em;width:42px;font-size:1.4em}.note{background:#b5642612;padding:.6em .85em;border-left:3px solid #af6129;margin:.65em 0}
+.price{font-size:1.26em;color:#9f4222}.good{color:#22624e}.ribbon{background:#944631;color:#fff5de;display:inline-block;padding:.12em .65em;border-radius:.25em}
+@keyframes in{from{opacity:.2;margin-top:.5em}}
+@media(max-aspect-ratio: 14/10){#world{left:38%}aside{font-size:14px}}
+@media(max-aspect-ratio: 11/10){#world{width:174vw;left:83%;top:35%}main.shop #world{left:73%;top:34%}aside{width:94%;top:auto;bottom:7%;transform:none;max-height:35%;padding:1em 1.3em}#top{top:2%;left:2%;right:2%;gap:4px}.brand b{font-size:1.24em}.brand{letter-spacing:.02em;font-size:13px}.chip{padding:.4em .6em;font-size:13px}.pin{font-size:13px;min-height:32px}.foot{bottom:.5%;font-size:13px}#status{padding:.3em}.sheet{padding:1.25em}.rule{display:none}aside h2{font-size:1.26em}aside p{margin:.3em 0}aside .order{display:inline-flex;width:48%;margin:.3em 1%;font-size:13px;flex-wrap:wrap}.bar{margin-bottom:.45em}}
+@media(max-height:550px) and (orientation:landscape){aside{font-size:13px;max-height:66%;width:32%;padding:.9em 1em}.brand{font-size:12px}button{min-height:32px}.foot{font-size:13px;bottom:1%}.rule{display:none}#top{top:2%}}
+@media(max-aspect-ratio:11/10){#dialog.preview{align-items:end;padding-bottom:6vh;justify-items:center}.preview .sheet{max-height:44dvh}}
+@media(min-aspect-ratio:21/10){#world{top:40%}}
+@media(max-width:500px){#world{top:36%}.foot{font-size:12px}#status{max-height:3.6em}aside{max-height:39%;bottom:7%}}
+@media(max-aspect-ratio:14/10){main:not(.shop) #world{left:53%}}
+@media(max-aspect-ratio:11/10){main:not(.shop) #world{width:161vw;left:65%;top:32%}}
+@media(max-height:550px) and (orientation:landscape){main:not(.shop) #world{left:45%}}
+.pin[data-id=waiting]{background:#234448;color:#ffedc9;font-size:.87em}.pin[data-id=waiting]:after{border-top-color:#234448}@media(max-aspect-ratio:11/10){#dialog.preview{align-items:end;justify-items:center;padding:0 0 4vh}.preview .sheet{max-height:40dvh}}
+@media(max-aspect-ratio: 14/10){main.expanded #world{left:56%;width:138vw}}
+@media(max-aspect-ratio: 11/10){main.expanded #world{left:64%;width:145vw;top:32%}}
+@media(max-height:550px) and (orientation:landscape){main.expanded #world{left:52%;width:max(100vw,166dvh)}}
+.venue-preview{display:block;width:100%;aspect-ratio:1672/941;object-fit:cover;border-radius:8px;margin:12px auto;border:1px solid #ad8857}
+@media(max-height:620px){.venue-preview{max-height:31dvh;object-fit:contain;background:#203239}}
+#tray:empty{display:none}
+#tray{position:absolute;left:40%;bottom:10%;transform:translateX(-50%);display:flex;align-items:center;gap:.48em;padding:.34em .75em;border-radius:2em;border:3px double #deb076;background:linear-gradient(#653925,#362321);box-shadow:0 .4em 1em #1a0c0aa0;z-index:2;font-size:.92em;white-space:nowrap}
+#tray button,#tray i{border:1px solid #e9cb8c80;border-radius:1.6em;padding:.4em .85em}
+#tray button{color:#233f35;background:#f6e6ba}
+#tray i{font-style:normal;color:#ddceb2a6}
+.service aside{padding:1.1em;overflow:auto;scrollbar-width:thin}
+.service .order{padding:.34em .55em;margin:.28em 0}
+.service .order b{font-size:.88em;font-weight:500}
+.service .btn{font-size:.9em;padding:.42em .72em}
+.ticket{min-height:30px;padding:.35em .7em;font-size:clamp(12px,1vw,18px);color:#ffedbd;background:#173f40}
+.ticket.ask,.ticket.ready{background:linear-gradient(#fff3cf,#f3bf70);color:#582c1a}
+.ticket.ready{background:#c45131;color:#fff5d4}
+.ticket:disabled{opacity:.9}
+.ticket.drink{background:#255640;pointer-events:none}
+@media(max-aspect-ratio:11/10){#tray{left:50%;bottom:47%;font-size:12px}.service aside{max-height:37%;bottom:8%;padding:.75em}.service .order{display:inline-flex;width:49%;font-size:12px;margin:2px .4%}.service h2{font-size:1.12em}.service .btn{min-height:32px}.ticket{font-size:11px;padding:.22em .42em;min-height:25px}.service #world{top:26%!important}}
+@media(max-height:550px) and (orientation:landscape){#tray{bottom:11%;left:34%;font-size:11px}.service aside{max-height:71%;padding:.6em}.service h2{font-size:1.1em}.ticket{min-height:24px;font-size:11px;padding:.2em .48em}}
+.amanPortrait{width:5.7em;height:auto;float:left;margin:-.35em .95em .5em -.35em;background:radial-gradient(ellipse at 50% 88%,#b07e483f,transparent 66%);pointer-events:none}
+.amanPortrait~.row{clear:both}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none}
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+#game{height:100vh;height:100dvh;font-size:14px}
+#game button{touch-action:manipulation}
+#game button:active:not(:disabled){filter:brightness(1.22)}
+#game #top{left:calc(var(--l) + 9px);right:calc(var(--r) + 9px);top:calc(var(--t) + 6px);gap:5px;align-items:center}
+#top .brand{font-size:12px;letter-spacing:0;line-height:1.35}
+#top .brand b{font-size:17px}
+#game .chip,#game .btn,#game .order,#game .x{min-height:44px}
+#game .chip{min-width:44px;font-size:13px;padding:5px 9px}
+#game .pin{min-height:40px;min-width:44px;padding:4px 9px;font-size:13px}
+#game .ticket{font-size:12px;padding:3px 6px;min-height:36px}
+#game #side,.sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#game #side{font-size:14px;padding:11px 14px;scroll-padding:12px}
+#side h2{font-size:18px}
+#side p{line-height:1.4;margin:.35em 0}
+#side .rule{display:none}
+#side .row{gap:5px;margin-top:5px}
+#game .btn{padding:6px 10px;white-space:normal;line-height:1.25;font-size:14px}
+#game .order{padding:.35em .5em;margin:3px 0}
+#game .order:disabled{opacity:.78}
+#game #tray{padding:3px 6px;gap:4px;font-size:12px;max-width:96%;justify-content:center}
+#game #tray button,#game #tray i{padding:4px 8px;font-size:12px;white-space:normal;line-height:1.15}
+#game #tray button{min-height:44px}
+#game .foot{bottom:calc(var(--b) + 3px);font-size:12px}
+#status{padding:3px 6px;max-height:3.6em;overflow:hidden}
+#game #dialog{padding:calc(var(--t) + 8px) calc(var(--r) + 10px) calc(var(--b) + 8px) calc(var(--l) + 10px)}
+#game .sheet{font-size:14px;padding:14px 16px;max-height:calc(100dvh - var(--t) - var(--b) - 24px);max-width:100%}
+#game .sheet .x{right:5px;top:4px;width:44px}
+#game .sheet h2{font-size:19px}
+#game #dialog.preview .sheet{max-width:min(100%,340px)}
+@media(orientation:landscape){
+ #game{--rail:clamp(216px,31vw,355px);--center:calc((100vw - var(--rail) + var(--l) - var(--r)) / 2)}
+ #game #world{width:max(106vw,173dvh);top:47%!important;left:calc(var(--center) + max(14vw,23dvh))}
+ #game.shop #world{left:calc(var(--center) + max(10vw,16dvh));top:44%!important}
+ #game #side{width:var(--rail);right:calc(var(--r) + 9px);top:calc(var(--t) + 60px);bottom:auto;transform:none;max-height:calc(100dvh - var(--t) - var(--b) - 74px)}
+ #game #tray{left:var(--center);bottom:calc(var(--b) + 38px);max-width:calc(100vw - var(--rail) - var(--l) - var(--r) - 18px)}
+ #game .foot{left:var(--l);right:calc(var(--rail) + var(--r) + 10px)}
+ #game.service #side{padding:8px 10px}
+ #game.service #side h2{font-size:15px}
+ #game.service #side small{letter-spacing:0}
+ #game.service #side .order{font-size:13px}
+ #game.service #side .btn{font-size:13px;padding:5px 6px}
+ #game #dialog.preview{justify-items:end;align-items:center}
+}
+@media(orientation:landscape) and (max-height:430px){
+ #game #tray span,#side .bar{display:none}
+ #game.service #side h2{display:inline;font-size:12px;margin-left:6px}
+ #game #world{width:102vw;left:calc(var(--center) + 13vw);top:48%!important}
+ #game.shop #world{left:calc(var(--center) + 10vw);top:39%!important}
+ #game #tray{bottom:calc(var(--b) + 27px)}
+ #game #tray i{padding:4px 10px}
+ #game .foot{bottom:var(--b)}
+ #game .foot #status{line-height:1.15}
+ #game .ticket{font-size:11px;min-width:40px;padding:3px}
+}
+@media(orientation:portrait){
+ #game{--bottom:calc(var(--b) + 45px);--panel:min(34dvh,290px)}
+ #game #top{display:grid;grid-template-columns:1fr auto auto auto auto;gap:3px}
+ #game .chip{padding:3px 6px;font-size:12px}
+ #game #world{width:max(166vw,97dvh);left:calc(50% + max(21vw,12.3dvh));top:calc(var(--t) + 28dvh)!important}
+ #game.expanded #world{width:156vw;left:71%}
+ #game.shop #world{width:158vw;left:66%;top:calc(var(--t) + 24dvh)!important}
+ #game #side{left:10px;right:10px;width:auto;top:auto;bottom:var(--bottom);max-height:var(--panel);transform:none}
+ #game #tray{left:50%;bottom:calc(var(--bottom) + var(--panel) + 7px);width:max-content}
+ #game.service #side .order{display:inline-flex;width:49%;font-size:13px;gap:3px}
+ #game.service #side .order:nth-of-type(2n){margin-left:2%}
+ #game.service #side .order b{font-size:12px}
+ #game.service #side small{display:block;letter-spacing:0}
+ #game #dialog.preview{align-items:end;justify-items:center}
+ #game #dialog.preview .sheet{max-height:41dvh}
+ #game .foot{left:2px;right:2px}
+ #game .pin{padding:3px 6px}
+}
+@media(orientation:portrait) and (max-height:700px){
+ #game{--panel:32dvh}
+ #game #world{top:calc(var(--t) + 26dvh)!important}
+ #game #side{padding:8px 10px}
+ #game #tray span{display:none}
+}
+</style></head>
+<body><main id="game"><div id="world"><div id="map"></div><div id="pins"></div></div>
+<div id="tray"></div><header id="top"></header><aside id="side"></aside><div class="foot"><div id="status" role="status">正在点灯，稍候片刻…</div></div><div id="dialog"></div></main>
+<script>window.teaAssets={"guests":"guests.webp","lake":"lake.webp","counter":"counter.svg","walk":"walk.webp","carry":"carry.webp","visitors":"visitors.webp","amanWalk":"amanWalk.webp","amanCarry":"amanCarry.webp","shore":"shore.webp","reference":"reference.webp","clean":"clean.webp","inn":"inn.webp"}</script>
+<style>
+#opening{position:fixed;inset:0;z-index:999;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 25%,#2a5959,#0d2130 80%);color:#ffe6b8;overflow:auto;padding:18px}
+#opening section{width:min(94vw,470px);line-height:1.6}
+#opening h1{font:normal clamp(30px,6vw,50px) serif;letter-spacing:.24em;padding-left:.24em;margin:0 0 8px}
+#opening progress{width:76%;height:8px;accent-color:#e9bf72}
+#opening p{font-size:15px;margin:6px}
+#opening a,#opening button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;color:#ffefca;text-decoration:none;border:1px solid #cda762;border-radius:24px;margin:6px 2px;font-size:14px}
+#opening input{width:95%;padding:8px;color:#fff;background:#18373b;border:1px solid #9e956e;font-size:14px;}
+</style>
+<div id="opening"><section><h1>临安小坐</h1>
+<p id="loading" role="status">正为您点亮湖畔茶灯…</p>
+<progress id="bar" value="0" max="14"></progress>
+<div id="slow" hidden><p>若长时间没有进展，请在微信右上角选择「在浏览器打开」，或复制链接到手机浏览器。</p>
+<button onclick="location.reload()">重新加载</button><button id="copy">复制链接</button><a href="./tea.html">先体验泡茶</a><br><input id="addr" hidden readonly></div>
+<noscript>请用支持 JavaScript 的浏览器打开。</noscript></section></div>
+<script>
+(function(){
+var slow=document.getElementById('slow'),label=document.getElementById('loading'),bar=document.getElementById('bar'),copy=document.getElementById('copy'),addr=document.getElementById('addr'),bad=false;
+var timer=setTimeout(function(){slow.hidden=false},8500);
+window.teaError=function(message){bad=true;slow.hidden=false;label.textContent=message||'加载遇到问题，请重试'};
+window.finishTea=function(){clearTimeout(timer);document.getElementById('opening').remove()};
+window.teaProgress=function(){bar.value++;if(!bad)label.textContent=bar.value===14?'茶具已齐，正在开摊…':'正在点灯 · '+bar.value+' / 14'};
+copy.onclick=function(){addr.value=location.href;function show(){addr.hidden=false;addr.focus();addr.select();copy.textContent='长按下方链接复制'}if(!navigator.clipboard)return show();navigator.clipboard.writeText(addr.value).then(function(){copy.textContent='已复制'},show)};
+window.pix={};
+Object.keys(window.teaAssets).forEach(function(key){
+ var job=new Promise(function(ok,fail){
+ var img=new Image(),attempt=0;
+ img.onload=function(){window.teaProgress();ok(img)};
+ img.onerror=function(){if(!attempt++){img.src=window.teaAssets[key]+'?retry=1';return}window.teaError('茶摊图片未能加载，请重试');fail(new Error(key))};
+ img.src=window.teaAssets[key]
+ });job.catch(function(){});window.pix[key]=job
+})
+})();
+</script>
+<script defer src="./engine.js" onload="teaProgress()" onerror="teaError('游戏引擎加载失败')"></script>
+<script defer src="./stall.js" onload="teaProgress()" onerror="teaError('茶摊载入失败')"></script>
+</body></html>
+
+<!--The MIT License (MIT)
+
+Copyright (c) 2024 Richard Davey, Phaser Studio Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->

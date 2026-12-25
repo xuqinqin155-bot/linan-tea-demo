@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="232" viewBox="0 0 220 232">
+  <title>临安小坐 · 青瓷煎茶柜</title>
+  <defs>
+    <linearGradient id="top" x2=".28" y2="1">
+      <stop stop-color="#ffd583"/><stop offset=".5" stop-color="#cf7133"/><stop offset="1" stop-color="#ffb356"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="1" y2=".25">
+      <stop stop-color="#8d3c1d"/><stop offset=".35" stop-color="#c5682f"/><stop offset="1" stop-color="#79301d"/>
+    </linearGradient>
+    <linearGradient id="jade" x2="0" y2="1">
+      <stop stop-color="#122f2e"/><stop offset=".65" stop-color="#266057"/><stop offset="1" stop-color="#41796a"/>
+    </linearGradient>
+    <radialGradient id="china" cx=".33" cy=".23" r=".78">
+      <stop stop-color="#fffdf0"/><stop offset=".4" stop-color="#e0f6dc"/><stop offset=".73" stop-color="#94c7b5"/><stop offset="1" stop-color="#467c73"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#260d11" stop-opacity=".8"/><stop offset="1" stop-color="#301019" stop-opacity="0"/>
+    </radialGradient>
+    <g id="cup">
+      <ellipse cx="2" cy="13" rx="22" ry="11" fill="url(#shadow)"/>
+      <ellipse cy="11" rx="16" ry="7" fill="#774120" stroke="#f5c471" stroke-width="2"/>
+      <path d="M-13 0Q-11 16 0 15Q12 15 13 0" fill="url(#china)" stroke="#745035" stroke-width="1.5"/>
+      <ellipse rx="12" ry="5.5" fill="#914921" stroke="#fff3ca" stroke-width="3"/>
+      <path d="M-8 1Q0-3 8 1Q2 6-8 1" fill="#f5ac3d"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M2 151L151 231L219 197L80 122Z" fill="#250f1b" opacity=".45"/>
+    <path d="M11 76L154 139L209 115V188L154 219L11 146Z" fill="#582218" stroke="#391719" stroke-width="4"/>
+    <path d="M161 153L201 132V182L161 203Z" fill="#803920" stroke="#391719" stroke-width="4"/>
+    <path d="M167 196V156L198 140M158 211L207 185" fill="none" stroke="#bf6132" stroke-width="3"/>
+    <g transform="matrix(1 .51 0 1 11 76)">
+      <path d="M0 0H144V72H132V64H13V72H0Z" fill="url(#wood)" stroke="#592316" stroke-width="3"/>
+      <path d="M11 12H132V56H11Z" fill="url(#jade)" stroke="#5c2619" stroke-width="5"/>
+      <path d="M15 16H128V53H15ZM2 9V65M135 13V63M5 60H138" fill="none" stroke="#f5af58" stroke-width="2.6"/>
+      <path d="M22 23H31V28M120 46H111V41M43 37H29M99 37H112" fill="none" stroke="#e9b767" stroke-width="2.5"/>
+      <path d="M72 47Q48 46 48 29Q67 30 72 47Q96 46 96 29Q77 30 72 47Q59 32 72 20Q85 32 72 47Z" fill="#edb751" stroke="#ffe2a0" stroke-width="1.6"/>
+    </g>
+    <path d="M4 70L67 38L216 114V126L154 160L4 82Z" fill="#8e3b1b" stroke="#4c1d15" stroke-width="5"/>
+    <path d="M4 70L67 38L216 114L154 148Z" fill="url(#top)" stroke="#ffce77" stroke-width="3"/>
+    <path d="M7 79L154 155L213 124" fill="none" stroke="#da7730" stroke-width="3"/>
+    <path d="M21 70L67 47L199 114L154 139ZM32 64L165 132M54 54L187 121" fill="none" stroke="#a24620" stroke-width="2" opacity=".63"/>
+    <path d="M108 74L179 110L148 128L77 91Z" fill="#562718" stroke="#fbd78c" stroke-width="2"/>
+    <use href="#cup" x="110" y="78"/>
+    <use href="#cup" x="147" y="97"/>
+    <ellipse cx="61" cy="69" rx="49" ry="18" fill="url(#shadow)"/>
+    <g stroke="#70472e" stroke-width="2.8">
+      <path d="M78 29C110 9 119 55 83 57" fill="none" stroke-width="11"/>
+      <path d="M78 29C110 9 119 55 83 57" fill="none" stroke="#b4d6c1" stroke-width="6"/>
+      <ellipse cx="59" cy="65" rx="21" ry="8" fill="#64877a"/>
+      <path d="M33 39Q24 40 16 25L5 26Q13 34 17 47Q21 55 34 56C39 75 89 74 91 49Q92 30 73 22L46 22Q36 26 33 39Z" fill="url(#china)"/>
+      <path d="M5 26L16 25" stroke="#ffedbf" stroke-width="4"/>
+      <ellipse cx="59" cy="23" rx="22" ry="8" fill="#5d8a7b"/>
+      <path d="M37 21Q57 0 81 21Q66 32 37 21Z" fill="url(#china)"/>
+      <circle cx="59" cy="10" r="6.5" fill="#ffcb6b"/>
+    </g>
+    <path d="M39 41Q40 34 47 33" fill="none" stroke="#fffcee" stroke-width="5"/>
+    <path d="M37 58Q57 70 82 57" stroke="#ffdf92" stroke-width="2" fill="none"/>
+  </g>
+</svg>
