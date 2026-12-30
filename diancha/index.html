@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102f2c">
+<title>临安小坐 · 一盏桂花｜注水与击拂</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+:root{font-size:.1vw;color-scheme:dark;--silk:#fff0ce;--gold:#ebc682;--ink:#21443c;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+body{margin:0;background:#0c2423;color:var(--silk);font:18rem var(--serif);overflow:hidden;overscroll-behavior:none}
+main{height:100vh;height:100dvh;display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#stage{position:relative;width:1000rem;height:500rem;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 51% 39%,#42665a 0%,#254e46 42%,#123632 80%,#112f2e);touch-action:none}
+svg{display:block;pointer-events:none} .layer{position:absolute;inset:0;width:100%;height:100%}
+button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffdea1;outline-offset:-3px}button:disabled{cursor:default}
+[hidden]{display:none!important}
+.brand,.steps,#reset{position:absolute;display:flex;align-items:center;justify-content:center;height:12%;top:1.2%;gap:10rem}
+.brand{left:4.2%;font-weight:600;font-size:23rem;letter-spacing:4rem}
+.brand svg{width:32rem;height:32rem}
+.steps{width:42%;left:29%;gap:14rem;font-size:19rem;letter-spacing:2rem}
+.steps span{opacity:.64;display:flex;align-items:center;gap:9rem}
+.steps i{display:grid;place-items:center;font:16rem var(--serif);width:28rem;height:28rem;letter-spacing:0;border:1px solid #d6c69a;border-radius:50%}
+.steps span.active{opacity:1;color:#ffe9b6;font-weight:bold}
+.steps .active i{background:#f1d69b;color:#25443a;box-shadow:0 0 0 3rem #163b36,0 0 0 4rem #bc9762}
+.steps b{width:60rem;height:1px;background:#bfa97c80}
+#reset{right:3%;width:12%;font-size:17rem;gap:7rem;color:#efdebd;min-height:40px}
+#reset svg{width:21rem;height:21rem}#reset:hover{color:#fff}
+.order{position:absolute;top:18%;left:4.5%;width:21.4%;height:66%;color:var(--ink);text-align:center;filter:drop-shadow(0 7rem 6rem #041c1a66)}
+.paper{position:absolute;inset:0;width:100%;height:100%}
+.order h2,.order p,.order div{margin:0;position:absolute;width:100%}
+.desk{top:10%;font-size:16rem;letter-spacing:3rem;color:#8c5339}
+.order h2{top:20%;font-size:30rem;letter-spacing:5rem;padding-left:5rem;font-weight:600}
+.order .wish{top:35%;font-size:21rem;line-height:1.46;letter-spacing:1rem}
+.wish em{font-style:normal;color:#974325;font-weight:bold}
+.order .recipe{top:58%;font-size:15rem;color:#496253;white-space:nowrap}
+.cake{top:74%;height:18%;display:flex;align-items:center;justify-content:center;gap:9rem}
+.cake svg{width:42rem;height:42rem}.cake span{font-size:16rem;line-height:1.4;text-align:left}
+#delivery{display:block;font-size:15rem;color:#8b5f30}#delivery.arrived{color:#1e6c51;font-weight:bold}
+#liquid{position:absolute;inset:28% 33% 28%;width:34%;height:44%;pointer-events:none}
+.reading{position:absolute;left:33%;width:34%;top:78%;height:21%;text-align:center}
+.numbers{display:flex;align-items:baseline;justify-content:center;gap:7rem;line-height:1.1;white-space:nowrap;font-size:16rem}
+#amount{font:normal 37rem/1 Georgia,serif;color:#fff2cc;font-variant-numeric:tabular-nums}
+#target{color:#e9d8b5;font-size:16rem;margin-left:7rem}
+.meter{width:78%;margin:11rem auto 8rem;height:9rem;position:relative;background:#0c2c2a;border:1px solid #759085;border-radius:8rem}
+#fill{height:100%;width:100%;border-radius:8rem;background:linear-gradient(90deg,#78b9aa,#d5edc6);transform-origin:left;transform:scaleX(0)}
+#band{position:absolute;top:-4rem;bottom:-4rem;background:#f2c46f55;border-inline:2rem solid #ffdc92}
+#meterNote{font:15rem/1.3 system-ui,sans-serif;color:#ebddbc;white-space:nowrap}
+#tool{position:absolute;left:68%;width:30%;top:14%;height:61%;touch-action:none;cursor:grab;border-radius:15%;outline-offset:-6px}
+#tool:active{cursor:grabbing}
+#toolLabel{position:absolute;bottom:3%;width:100%;left:0;font-size:20rem;letter-spacing:1rem;text-align:center;font-weight:bold;text-shadow:0 2rem 4rem #0d2929}
+#toolLabel::before,#toolLabel::after{content:"";display:inline-block;vertical-align:middle;width:14rem;height:1px;background:#eacf91;margin:0 9rem}
+#toolSub{position:absolute;top:76%;left:67%;width:31%;font:15rem/1.3 system-ui,sans-serif;color:#d9dfc6;text-align:center;pointer-events:none}
+#go,#repeat{position:absolute;left:72%;width:21%;height:11%;min-height:40px;bottom:5.5%;font-size:20rem;letter-spacing:2rem;font-weight:bold;background:linear-gradient(#ffe4aa,#e4bb78);color:#243e35;border-radius:44rem;box-shadow:inset 0 0 0 2rem #f3d59d,inset 0 0 0 4rem #996c4177,0 4rem 0 #745538,0 8rem 14rem #08242266}
+#go:active,#repeat:active{transform:translateY(2rem)}#go:disabled{background:#35584c;color:#b8c3aa;box-shadow:inset 0 0 0 1rem #82927a}
+#repeat{bottom:21%;background:transparent;box-shadow:inset 0 0 0 1rem #cdb580;color:var(--silk);font-size:18rem}
+#finish{position:absolute;right:3%;width:29%;top:25%;text-align:center}
+#finish strong{display:block;font-size:31rem;letter-spacing:3rem;color:#f5d89d;font-weight:500;margin:13rem 0}
+#finish span{font-size:17rem;line-height:1.7;color:#f0e2c6}
+#finish svg{width:51rem;margin:auto}
+#cupLabel{position:absolute;top:15.8%;left:34%;width:32%;color:#efe2bf;font-size:16rem;text-align:center;letter-spacing:2rem}
+#rotate{display:none}
+#potArt{transform-origin:646px 164px;transition:transform .24s ease-out}
+.pouring #potArt{transform:rotate(-13deg)}
+#stream{opacity:0} .flowing #stream{opacity:1}
+#stream .spark{animation:flow .45s linear infinite}@keyframes flow{to{stroke-dashoffset:-56}}
+#pressMark{animation:breathe 2s ease-in-out infinite;transform-origin:815px 223px}
+@keyframes breathe{50%{opacity:.45;transform:scale(1.14)}}
+.pouring #pressMark{opacity:0;animation:none}
+#guideDot{animation:glide 2s ease-in-out infinite}@keyframes glide{0%,100%{transform:translateX(-64px)}50%{transform:translateX(64px)}}
+#tool:focus-visible{outline:2px dotted #ffe7b0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-height:355px) and (orientation:landscape){
+ #go,#repeat{min-height:36px;bottom:4%}#repeat{bottom:20%}
+ #toolSub{top:75%;font-size:16rem}.reading{top:77%}#meterNote,.order .recipe,#delivery{font-size:16rem}
+ .order{top:16%;height:70%}.brand{font-size:22rem}
+}
+@media(orientation:portrait){
+ #rotate{display:flex;position:absolute;top:15vh;align-items:center;gap:12px;font-size:16px;color:#e3d3af}
+ #rotate svg{width:34px}
+}
+</style>
+</head>
+<body>
+<main>
+<div id="rotate"><svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="13" width="30" height="18" rx="3"/><path d="M9 26v-8M10 4q14-4 20 5l-7-1m7 1 1-7"/></svg>横握手机，留出双手点茶的位置</div>
+<section id="stage" aria-label="临安小坐，三号桌手工点茶">
+<svg class="layer" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="brass" x2=".4" y2="1"><stop stop-color="#f6dc98"/><stop offset=".45" stop-color="#bd9057"/><stop offset=".75" stop-color="#7c5939"/><stop offset="1" stop-color="#e9cb89"/></linearGradient>
+ <linearGradient id="celadon" x2=".35" y2="1"><stop stop-color="#f4edcc"/><stop offset=".38" stop-color="#aec9af"/><stop offset=".8" stop-color="#5a9585"/><stop offset="1" stop-color="#21574f"/></linearGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#dde6c4"/><stop offset=".49" stop-color="#a8c8ab"/><stop offset=".84" stop-color="#639385"/><stop offset="1" stop-color="#22514d"/></linearGradient>
+ <radialGradient id="inside" cx=".55" cy=".62" r=".66"><stop stop-color="#e2e4bd"/><stop offset=".63" stop-color="#a3bea0"/><stop offset=".86" stop-color="#56897a"/><stop offset="1" stop-color="#214e48"/></radialGradient>
+ <radialGradient id="tray"><stop stop-color="#211c18"/><stop offset=".84" stop-color="#573b2b"/><stop offset=".94" stop-color="#805237"/><stop offset="1" stop-color="#342923"/></radialGradient>
+ <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h5M0 2h5M1 0v5" stroke="#d2cab0" opacity=".06" stroke-width=".6"/></pattern>
+ <pattern id="grain" width="150" height="73" patternUnits="userSpaceOnUse"><path d="M0 5Q48 3 65 9T150 5M0 18Q23 10 69 20T150 18M0 25Q53 17 75 27T150 25M0 50Q80 39 90 49T150 50M0 62Q35 52 72 63T150 62" fill="none" stroke="#d49062" stroke-width="1.3" opacity=".22"/></pattern>
+ <g id="flower"><g fill="#e3b457" stroke="#ffe8a9" stroke-width=".55"><ellipse cy="-4.4" rx="3.4" ry="5"/><ellipse cy="4.4" rx="3.4" ry="5"/><ellipse cx="4.4" rx="5" ry="3.4"/><ellipse cx="-4.4" rx="5" ry="3.4"/></g><circle r="2" fill="#874325"/></g>
+ <g id="leaf"><path d="M0 0Q14-24 56-9Q27 7 0 0Z" fill="#587b55"/><path d="M0 0L51-9" stroke="#aec38b" fill="none"/></g>
+ <g id="sprig"><path d="M0 0Q58-51 136-62M59-38l15-34M96-54l26 11" fill="none" stroke="#92744c" stroke-width="2"/>
+ <use href="#leaf" transform="translate(32 -22) rotate(-50)"/><use href="#leaf" transform="translate(52 -35) rotate(21)"/><use href="#leaf" transform="translate(82 -49) rotate(-32)"/><use href="#leaf" transform="translate(106 -56) rotate(16) scale(.85)"/>
+ <use href="#flower" transform="translate(68 -42) rotate(30)"/><use href="#flower" transform="translate(76 -55) scale(.69)"/><use href="#flower" transform="translate(81 -38) rotate(20) scale(.82)"/><use href="#flower" transform="translate(118 -62) scale(.74)"/><use href="#flower" transform="translate(130 -55) rotate(18) scale(.55)"/></g>
+</defs>
+<path d="M0 335Q254 262 532 331T1000 253V500H0Z" fill="#152e28" opacity=".24"/>
+<path d="M0 374Q333 272 589 374T1000 282V500H0Z" fill="#112c28" opacity=".27"/>
+<path d="M0 410Q220 335 570 410T1000 337" stroke="#bdba8550" fill="none"/>
+<rect width="1000" height="500" fill="url(#weave)"/>
+<path d="M34 68H966M34 72H966" stroke="#d5bc803e" fill="none"/>
+<use href="#sprig" transform="translate(-11 507) scale(1.42)"/>
+<use href="#sprig" transform="translate(1040 82) scale(-1.1 1.1) rotate(-56)" opacity=".56"/>
+<use href="#flower" transform="translate(242 439) rotate(22) scale(.65)"/>
+<use href="#flower" transform="translate(265 423) rotate(-20) scale(.44)"/>
+<ellipse cx="502" cy="276" rx="201" ry="123" fill="#0a1d1c" opacity=".46"/>
+<ellipse cx="500" cy="263" rx="195" ry="121" fill="#30231d" stroke="#151e1b" stroke-width="3"/>
+<ellipse cx="500" cy="255" rx="196" ry="121" fill="url(#tray)" stroke="url(#brass)" stroke-width="3"/>
+<ellipse cx="500" cy="255" rx="190" ry="117" fill="url(#grain)" stroke="#ab7751"/>
+<ellipse cx="500" cy="255" rx="180" ry="110" fill="none" stroke="#a5764a" stroke-width="1.3"/>
+<ellipse cx="500" cy="274" rx="155" ry="90" fill="#160e0a" opacity=".6"/>
+<path d="M335 228C334 302 391 359 500 359S666 302 665 228" fill="url(#rim)" stroke="#153c39" stroke-width="3"/>
+<ellipse cx="500" cy="228" rx="166" ry="111" fill="#dae4c7" stroke="#f6dfaa" stroke-width="3"/>
+<ellipse cx="500" cy="228" rx="157" ry="104" fill="url(#inside)" stroke="#87a491" stroke-width="2"/>
+<ellipse cx="500" cy="228" rx="151" ry="99" fill="none" stroke="#d1dbac" stroke-opacity=".56"/>
+<path d="M356 207Q396 119 514 129M540 329Q606 317 634 278" fill="none" stroke="#ffffde" stroke-width="4" opacity=".44" stroke-linecap="round"/>
+<path d="M387 308Q497 383 613 308" stroke="#f4f4cd" stroke-width="2.5" opacity=".64" fill="none"/>
+</svg>
+<canvas id="liquid" width="1020" height="660" aria-hidden="true"></canvas>
+<svg class="layer" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <radialGradient id="potGlaze" cx=".32" cy=".22" r=".79"><stop stop-color="#fff4d7"/><stop offset=".28" stop-color="#eeeacb"/><stop offset=".74" stop-color="#acbea1"/><stop offset=".94" stop-color="#75a48f"/><stop offset="1" stop-color="#42786c"/></radialGradient>
+ <linearGradient id="bamboo" x2="0" y2="1"><stop stop-color="#916338"/><stop offset=".25" stop-color="#ffdb8f"/><stop offset=".46" stop-color="#f5c67b"/><stop offset=".8" stop-color="#bc8547"/><stop offset="1" stop-color="#75512f"/></linearGradient>
+ <linearGradient id="water" x2="1" y2=".3"><stop stop-color="#c4f5ed" stop-opacity=".54"/><stop offset="1" stop-color="#fffee7" stop-opacity=".94"/></linearGradient>
+</defs>
+<g id="ewer">
+ <g id="stream">
+  <path d="M648 161Q578 134 495 241" fill="none" stroke="url(#water)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M648 158Q578 130 492 238" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="17 9 4 26" class="spark"/>
+ </g>
+ <ellipse cx="818" cy="308" rx="91" ry="13" fill="#0a1f1b" opacity=".4"/>
+ <g id="potArt">
+  <path d="M872 176C995 116 966 270 880 263" stroke="#133833" stroke-width="24" fill="none"/>
+  <path d="M872 176C995 116 966 270 880 263" stroke="url(#celadon)" stroke-width="19" fill="none"/>
+  <path d="M872 171C974 130 961 237 902 251" stroke="#faf4d4" stroke-width="3" fill="none" opacity=".72"/>
+  <path d="M745 206C698 213 699 148 648 147L642 169C685 175 664 251 748 265Z" fill="url(#celadon)" stroke="#224a40" stroke-width="2"/>
+  <path d="M661 155C694 161 691 226 742 219" fill="none" stroke="#fff3d3" stroke-width="5" opacity=".6"/>
+  <ellipse cx="647" cy="158" rx="7" ry="13" transform="rotate(17 647 158)" fill="#426258" stroke="#e7c17d" stroke-width="4"/>
+  <ellipse cx="813" cy="285" rx="51" ry="15" fill="#547365" stroke="#d8b376" stroke-width="3"/>
+  <path d="M763 156Q779 144 813 144T863 156C864 178 907 172 907 230C907 309 719 309 719 230C719 172 762 178 763 156Z" fill="url(#potGlaze)" stroke="#294c42" stroke-width="2.5"/>
+  <g stroke="#587568" stroke-width="1.8" fill="none" opacity=".54"><path d="M744 197Q769 225 743 262M883 197Q857 225 884 262M759 178Q814 206 869 178M759 277Q812 298 867 277"/></g>
+  <path d="M756 165Q815 182 870 165" fill="none" stroke="#b69056" stroke-width="5"/>
+  <ellipse cx="813" cy="156" rx="55" ry="13" fill="#477369" stroke="#dfc281" stroke-width="3"/>
+  <path d="M757 155Q771 130 813 130T870 155Q813 172 757 155" fill="url(#celadon)" stroke="#d4c290" stroke-width="2"/>
+  <ellipse cx="813" cy="131" rx="12" ry="9" fill="url(#brass)" stroke="#eaca97" stroke-width="1.5"/>
+  <path d="M770 149Q785 135 803 138M757 190Q733 205 733 229" stroke="#fffbe4" stroke-linecap="round" stroke-width="5" opacity=".75" fill="none"/>
+  <circle cx="815" cy="223" r="35" fill="#28554d" stroke="#deb96d" stroke-width="3"/>
+  <circle cx="815" cy="223" r="30" fill="none" stroke="#dfc68f"/>
+  <text x="815" y="230" text-anchor="middle" font-size="21" font-family="Georgia,serif" fill="#ffebbd">80℃</text>
+  <circle id="pressMark" cx="815" cy="223" r="43" stroke="#fff6de" stroke-width="2.4" stroke-dasharray="3 6" fill="none"/>
+ </g>
+</g>
+<g id="whiskArt" visibility="hidden">
+ <g id="whisk">
+  <g id="tines"></g>
+  <path d="M101-10Q160-15 336-17Q349 0 336 17Q160 15 101 10Z" fill="url(#bamboo)" stroke="#714a2e" stroke-width="2"/>
+  <path d="M122-5L327-10M124 4L327 5" fill="none" stroke="#986333" stroke-width="1.3" opacity=".58"/>
+  <ellipse cx="336" rx="7" ry="17" fill="#dfae67" stroke="#966a3d" stroke-width="2"/>
+  <rect x="95" y="-14" width="21" height="28" rx="4" fill="#3a3429"/>
+  <path d="M99-12V12M106-12V12M113-12V12" stroke="#c99455" stroke-width="2.5"/>
+  <path d="M212-15Q218 0 212 15M218-15Q224 0 218 15" stroke="#86572a" stroke-width="3" fill="none"/>
+  <rect x="242" y="-17" width="69" height="34" rx="5" fill="#24564c" stroke="#e8bd74" stroke-width="2"/>
+  <path d="M252-15V15M301-15V15" stroke="#e8bd74" stroke-width="2"/>
+  <use href="#flower" transform="translate(276 0)"/>
+ </g>
+ <g id="swipeGuide" fill="none" stroke="#f6d798" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M746 280L733 291L746 302 M904 280L917 291L904 302"/>
+  <path d="M739 291H911" stroke-dasharray="2 8" opacity=".68"/>
+  <circle id="guideDot" cx="825" cy="291" r="7" fill="#e0c289"/>
+ </g>
+</g>
+</svg>
+<div class="brand">
+<svg viewBox="-19 -19 38 38" aria-hidden="true"><circle r="17" fill="none" stroke="#d3b271"/><use href="#flower" transform="rotate(45) scale(1.42)"/></svg>临安小坐
+</div>
+<div class="steps" aria-label="点茶进度"><span id="first" class="active"><i>壹</i>注水</span><b></b><span id="second"><i>贰</i>击拂</span></div>
+<button id="reset" aria-label="从注水重新试做"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>重试</button>
+<aside class="order" aria-label="当前茶单">
+<svg viewBox="0 0 214 330" class="paper" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="paperTint" x2=".16" y2="1"><stop stop-color="#ddc59b"/><stop offset=".12" stop-color="#fbefcd"/><stop offset=".74" stop-color="#f4e4bb"/><stop offset="1" stop-color="#cbb48c"/></linearGradient></defs>
+<path d="M8 12H206V304L195 316H19L8 304Z" fill="url(#paperTint)"/>
+<path d="M16 20H198V299L189 308H25L16 299Z" stroke="#b29764" stroke-width="1.2" fill="none"/>
+<path d="M28 230H186M40 46H65M149 46H174" stroke="#ad8b59" stroke-width="1"/>
+<path d="M18 20V33H30M196 20V33H184M18 294H29V305M196 294H185V305" stroke="#af8c5d" fill="none"/>
+<rect x="1" y="5" width="212" height="16" rx="7" fill="url(#bamboo)" stroke="#523923" stroke-width="1.6"/>
+<rect x="6" y="310" width="202" height="12" rx="6" fill="url(#bamboo)" stroke="#523923"/>
+<path d="M14 6V20M200 6V20" stroke="#774831" stroke-width="5"/>
+<use href="#flower" transform="translate(106 13) scale(.74)"/>
+</svg>
+<p class="desk">三号桌</p>
+<h2>阿柳</h2>
+<p class="wish">想喝盏<em>微苦</em>的<br>桂花茶。</p>
+<p class="recipe">春山花茶粉 · 两勺</p>
+<div class="cake">
+<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="22" ry="11" fill="#708b75"/><ellipse cx="24" cy="29" rx="21" ry="10" fill="#d9ddbd" stroke="#708b75"/><path d="M8 20Q6 15 14 13Q16 7 24 10Q31 6 35 13Q43 13 40 22V28Q35 35 24 34T8 28Z" fill="#ca8352" stroke="#a6633a"/><path d="M8 20Q6 15 14 13Q16 7 24 10Q31 6 35 13Q43 13 40 22Q40 26 33 26Q30 31 24 28Q18 32 14 26Q8 26 8 20" fill="#ffd291" stroke="#ba7946"/><use href="#flower" transform="translate(24 19) scale(.83 .61)"/></svg>
+<span>芙蓉饼<small id="delivery" role="status">跑堂待取</small></span>
+</div>
+</aside>
+<div id="cupLabel">青瓷盏 · 春山</div>
+<div class="reading">
+ <div class="numbers"><strong id="amount">0</strong><span id="unit">毫升</span><span id="target">参考 120 毫升</span></div>
+ <div class="meter" id="meter" role="progressbar" aria-label="注水量" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0"><div id="fill"></div><div id="band"></div></div>
+<div id="meterNote">水量靠近金线时松手</div>
+</div>
+<button id="tool" aria-describedby="toolSub" aria-label="按住茶壶注水，松手停水"><span id="toolLabel">按住茶壶注水</span></button>
+<div id="toolSub" aria-live="polite">松手即停，可分次加水</div>
+<div id="finish" hidden role="status">
+<svg viewBox="-25 -25 50 50" aria-hidden="true"><circle r="22" fill="none" stroke="#d6b676"/><use href="#flower" transform="scale(1.72) rotate(25)"/></svg>
+<strong>茶沫初成</strong><span id="summary"></span></div>
+<button id="repeat" hidden>再练击拂</button>
+<button id="go" disabled>开始击拂</button>
+</section>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const stage=el('stage'), tool=el('tool'), go=el('go'), repeat=el('repeat');
+const ctx=el('liquid').getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const desktop=matchMedia('(hover: hover) and (pointer: fine)').matches;
+const clamp=(value,lo,hi)=>Math.max(lo,Math.min(hi,value));
+// 仅用于本轮手感对照，不参与经营结算。
+const config={target:120,margin:10,max:180,flow:38,firstDrop:170,strokes:8,travel:.082};
+const low=config.target-config.margin,high=config.target+config.margin;
+const band=el('band');
+band.style.left=(low/config.max*100)+'%';
+band.style.width=((high-low)/config.max*100)+'%';
+function layout(){
+ const parent=stage.parentElement, css=getComputedStyle(parent);
+ const w=parent.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
+ const h=parent.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom);
+ const width=Math.min(w,h*2.23),height=Math.min(h,width/1.74);
+ document.documentElement.style.fontSize=width/1000+'px';
+ stage.style.height=height+'px';
+}
+layout();window.addEventListener('resize',layout);
+const ns='http://www.w3.org/2000/svg';
+for(let i=0;i<32;i++){
+ const t=i/31, y=(t-.5)*87;
+ const strand=document.createElementNS(ns,'path');
+ strand.setAttribute('d','M102 '+y*.22+' C65 '+y*.26+' 50 '+y+' 9 '+y+' Q-10 '+y+' -2 '+y*.76);
+ strand.setAttribute('stroke',['#906233','#f9dc91','#c9904e','#eed39a'][i%4]);
+ strand.setAttribute('stroke-width',i%3?2.3:3.3);
+ strand.setAttribute('fill','none');strand.setAttribute('stroke-linecap','round');
+ el('tines').appendChild(strand);
+}
+let phase='pour',ml=0,strokes=0,delivery=0,held=null,waterStart=0,base=0,flowing=false;
+let startX=0,extremeX=0,direction=0,distance=0,offset=0,desired=0,swirl=0;
+let tick=0,lastFrame=0,wetTime=0,animationUntil=0;
+function setDelivery(index){
+ delivery=index;
+ el('delivery').textContent=['跑堂待取','配送中','已送达'][index];
+ el('delivery').classList.toggle('arrived',index===2);
+}
+function update(){
+ const isPour=phase==='pour',done=phase==='done';
+ const value=isPour?Math.round(ml):strokes, max=isPour?config.max:config.strokes;
+ el('amount').textContent=value;
+ el('unit').textContent=isPour?'毫升':'划';
+ el('target').textContent=isPour?'参考 '+config.target+' 毫升':'共 '+max+' 划';
+ el('meter').setAttribute('aria-label',isPour?'注水量（毫升）':'有效击拂次数');
+ el('meter').setAttribute('aria-valuemax',max);
+ el('meter').setAttribute('aria-valuenow',value);
+ el('fill').style.transform='scaleX('+value/max+')';
+ band.hidden=!isPour;
+ el('meterNote').textContent=isPour?(value===max?'已到盏沿，自动停水':value>high?'水量偏多，仍可击拂':value>=low?'水量正好':value>0?'还可再添些水':'水量靠近金线时松手'):(done?'击拂完成 · '+Math.round(ml)+' 毫升':strokes?'每次换向，茶沫再细一点':'沿虚线左右划动茶筅');
+ go.disabled=isPour&&(ml<1||held!==null);
+}
+function setPhase(next){
+ phase=next;
+ const isPour=next==='pour',done=next==='done';
+ tool.hidden=done;el('toolSub').hidden=done;
+ el('first').classList.toggle('active',isPour);el('second').classList.toggle('active',!isPour);
+ el('ewer').setAttribute('visibility',isPour?'visible':'hidden');
+ el('whiskArt').setAttribute('visibility',next==='whisk'?'visible':'hidden');
+ el('cupLabel').textContent=isPour?'青瓷盏 · 春山':'青瓷盏 · '+Math.round(ml)+' 毫升';
+ el('finish').hidden=!done;repeat.hidden=!done;
+ go.hidden=next==='whisk';go.textContent=done?'再点一盏':'开始击拂';
+ tool.setAttribute('aria-label',isPour?'按住茶壶注水，松手停水':'在茶筅柄或虚线上左右划动，也可交替按左右方向键');
+ el('toolLabel').textContent=isPour?'按住茶壶注水':'左右划动茶筅';
+ el('toolSub').textContent=isPour?(desktop?'鼠标长按或按住空格':'松手即停，可分次加水'):(desktop?'左右拖动或交替按 ← →':'在手柄或虚线上往复划动');
+ if(done){
+  const water=Math.round(ml);
+  el('summary').innerHTML='注水 '+water+' 毫升 · '+strokes+' 划<br>'+(water<low?'下次可再添些水':water>high?'下次可稍早收水':'水量合宜，茶沫细密');
+ }
+ update();animate(450);
+}
+// All liquid coordinates are in the same 1000 × 500 composition as the utensils.
+let seed=712;
+function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+const particles=Array.from({length:460},(_,i)=>({
+ angle:random()*Math.PI*2, radius:Math.sqrt(random()),size:.9+random()*3.6,
+ tone:random(),speed:random()*.5+.25
+}));
+function oval(x,y,rx,ry,fill,stroke,line=1){
+ ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+ if(fill){ctx.fillStyle=fill;ctx.fill()}
+ if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()}
+}
+function drawTea(now){
+ ctx.setTransform(3,0,0,3,-990,-420);
+ ctx.clearRect(330,140,340,220);
+ const fraction=ml/config.max,foam=strokes/config.strokes;
+ const level=Math.sqrt(fraction),cy=266-34*level;
+ const rx=76+69*level,ry=43+49*level;
+ const powder=clamp(1-ml/44,0,1);
+ if(ml>0){
+  ctx.save();
+  const liquid=ctx.createRadialGradient(475,cy-20,4,506,cy,rx);
+  liquid.addColorStop(0,'#aaba55');liquid.addColorStop(.48,'#92a748');
+  liquid.addColorStop(.89,'#6b863b');liquid.addColorStop(1,'#486531');
+  oval(500,cy,rx,ry,liquid,'#506333',2.5);ctx.clip();
+  ctx.lineCap='round';
+  for(let i=0;i<7;i++){
+   const a=(i*1.97+swirl*.66),r=(.39+i*.083);
+   ctx.beginPath();ctx.ellipse(500,cy,rx*r,ry*r,0,a,a+1.3);
+   ctx.strokeStyle=i%2?'#e9edac38':'#354f3126';ctx.lineWidth=2+i%3;ctx.stroke();
+  }
+  if(foam){
+   const milk=ctx.createRadialGradient(490,cy,0,500,cy,rx);
+   milk.addColorStop(0,'#f1eec2');milk.addColorStop(.72,'#e2e5a5');milk.addColorStop(1,'#bbcf82');
+   ctx.globalAlpha=foam*.92;oval(500,cy,rx,ry,milk);ctx.globalAlpha=1;
+  }
+  for(let i=0;i<particles.length;i++){
+   const p=particles[i],edge=i<55;
+   if(!edge && p.tone>foam)continue;
+   const a=p.angle+p.speed*swirl,r=edge ? .91+.08*p.radius : p.radius*.965;
+   const x=500+Math.cos(a)*r*rx,y=cy+Math.sin(a)*r*ry;
+   const size=p.size*(edge ? .67 : 1.47-foam*.52);
+   oval(x,y,size,size*.75,edge?'#e9f2aeaa':'#f9f6ccbb',edge?'#dcedadda':'#87995588',.74);
+   if(size>2.3)oval(x-size*.26,y-size*.33,size*.48,size*.22,'#ffffe7');
+  }
+  ctx.beginPath();ctx.ellipse(500,cy,rx-5,ry-5,0,3.49,4.52);
+  ctx.strokeStyle='#f6f8c482';ctx.lineWidth=3;ctx.stroke();
+  ctx.beginPath();ctx.ellipse(500,cy,rx-4,ry-4,0,.25,.95);
+  ctx.strokeStyle='#f6f8c47d';ctx.lineWidth=1.7;ctx.stroke();
+  if(!reduce && wetTime>0 && now-wetTime<850){
+   for(let i=0;i<3;i++){
+    const age=((now/810+i/3)%1);
+    ctx.globalAlpha=(1-age)*clamp(1-(now-wetTime)/850,0,1);
+    oval(495,241,6+age*68,4+age*41,null,'#fffbd5',2.6-age);
+   }
+   ctx.globalAlpha=1;
+  }
+  ctx.restore();
+ }
+ if(powder>0){
+  ctx.save();ctx.globalAlpha=powder;
+  const mound=ctx.createRadialGradient(487,241,3,500,252,61);
+  mound.addColorStop(0,'#a9ae4e');mound.addColorStop(.63,'#778838');mound.addColorStop(1,'#4d672e');
+  oval(500,257,60,32,'#48693844');
+  oval(500,252,56,31,mound);
+  for(const p of particles){
+   const r=p.radius*(p.tone>.91?1.44:1.05);
+   oval(500+Math.cos(p.angle)*r*56,252+Math.sin(p.angle)*r*31,p.size*.49,p.size*.35,p.tone>.91?'#59732f':p.tone>.5?'#e4d56892':'#344f2277');
+  }
+  ctx.restore();
+ }
+ if(flowing&&!reduce){
+  for(let i=0;i<9;i++){
+   const f=(now/470+i/9)%1;
+   oval(495+Math.sin(i*5)*f*42,242-Math.sin(f*Math.PI)*(13+i*2)+f*9,2.4-1.2*f,3-1.5*f,'#fffdddcc');
+  }
+ }
+}
+function setFlow(active){
+ if(flowing===active)return;
+ flowing=active;
+ stage.classList.toggle('flowing',active);
+ el('toolLabel').textContent=active?'松手停水':'按住茶壶注水';
+}
+function advanceWater(now){
+ const elapsed=now-waterStart-config.firstDrop;
+ if(elapsed<0)return;
+ const previous=Math.round(ml);
+ ml=Math.min(config.max,base+elapsed*config.flow/1000);
+ if(ml>=config.max){
+  setFlow(false);
+  stage.classList.remove('pouring');
+  el('toolLabel').textContent='茶盏已满';
+  el('toolSub').textContent='松手后开始击拂';
+ }else{
+  setFlow(true);
+  wetTime=now;
+  const hint=ml>=low?'松手查看水量':'可分次注水';
+  if(el('toolSub').textContent!==hint)el('toolSub').textContent=hint;
+ }
+ if(Math.round(ml)!==previous)update();
+}
+function animate(duration=0){
+ if(duration>0)animationUntil=Math.max(animationUntil,performance.now()+duration);
+ if(!tick)tick=requestAnimationFrame(frame);
+}
+function frame(now){
+ tick=0;
+ const dt=clamp(now-lastFrame,0,48);lastFrame=now;
+ if(phase==='pour'&&held!==null)advanceWater(now);
+ const diff=desired-offset;
+ offset+=diff*(reduce?1:1-Math.exp(-dt/48));
+ if(phase==='whisk'){
+  const x=495+offset*47,y=252+Math.sin(offset*2.1)*8;
+  el('whisk').setAttribute('transform','translate('+x+' '+y+') rotate('+(-8+offset*5)+')');
+  swirl+=Math.abs(diff)*.025;
+ }
+ if(flowing)swirl+=dt*.0007;
+ drawTea(now);
+ if((held!==null&&phase==='pour'&&ml<config.max)||Math.abs(desired-offset)>.004||now<animationUntil)animate();
+}
+function begin(id,x){
+ if(held!==null||phase==='done'||(phase==='pour'&&ml>=config.max))return false;
+ held=id;
+ if(phase==='pour'){
+  base=ml;waterStart=performance.now();stage.classList.add('pouring');
+  go.disabled=true;el('toolLabel').textContent='准备出水';
+ }else{
+  startX=extremeX=x;distance=0;
+  el('swipeGuide').setAttribute('opacity','.4');
+ }
+ animate(260);return true;
+}
+function release(id){
+ if(held===null||held!==id)return;
+ if(phase==='pour'){
+  advanceWater(performance.now());setFlow(false);stage.classList.remove('pouring');
+  ml=Math.round(ml);
+  el('toolLabel').textContent=ml>=config.max?'茶盏已满':ml?'按住茶壶添水':'按住茶壶注水';
+  el('toolSub').textContent=ml?'水已停，可开始击拂':'请按住壶身，等水流出';
+ }else if(phase==='whisk'){
+  desired=0;el('swipeGuide').setAttribute('opacity','1');
+ }
+ held=null;update();animate(900);
+}
+function stroke(dir){
+ if(phase!=='whisk'||dir===direction)return;
+ direction=dir;strokes++;
+ swirl+=.42;
+ if(strokes>=3&&delivery<2)setDelivery(2);
+ if(strokes>=config.strokes){
+  held=null;desired=offset=0;setPhase('done');return;
+ }
+ el('toolSub').textContent=dir>0?'向左划回 ←':'向右划回 →';
+ update();animate(250);
+}
+function move(x){
+ const width=stage.getBoundingClientRect().width;
+ const threshold=width*config.travel;
+ const delta=x-extremeX;
+ distance+=Math.abs(delta);extremeX=x;
+ const handle=tool.getBoundingClientRect();
+ desired=clamp((x-handle.left)/handle.width*2-1,-1,1);
+ if(direction===1)startX=Math.max(startX,x);
+ if(direction===-1)startX=Math.min(startX,x);
+ if(Math.abs(x-startX)>=threshold){
+  const next=x>startX?1:-1;
+  startX=x;stroke(next);
+ }else if(distance>threshold*2&&direction===0){
+  el('toolSub').textContent='试着从虚线一端划向另一端';
+ }
+ animate(120);
+}
+function startWhisk(){
+ if(phase==='pour'&&(held!==null||!ml))return;
+ strokes=direction=offset=desired=swirl=0;
+ if(delivery===0)setDelivery(1);
+ el('swipeGuide').setAttribute('opacity','1');
+ setPhase('whisk');
+}
+function reset(){
+ release(held);ml=strokes=base=waterStart=wetTime=swirl=direction=offset=desired=0;
+ setDelivery(0);setPhase('pour');
+}
+tool.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary||!begin(e.pointerId,e.clientX))return;
+ e.preventDefault();tool.setPointerCapture(e.pointerId);
+});
+tool.addEventListener('pointermove',e=>{
+ if(e.pointerId===held&&phase==='whisk')move(e.clientX);
+});
+tool.addEventListener('pointerup',e=>{
+ if(e.pointerId===held&&phase==='whisk')move(e.clientX);
+ release(e.pointerId);
+});
+for(const name of ['pointercancel','lostpointercapture'])tool.addEventListener(name,e=>release(e.pointerId));
+stage.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('blur',()=>release(held));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)release(held)});
+window.addEventListener('resize',()=>release(held));
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==='Space'&&phase==='pour'&&(e.target===document.body||e.target===tool)){
+  e.preventDefault();if(!e.repeat)begin('space',0);
+ }
+ if(phase==='whisk'&&held===null&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+  e.preventDefault();if(e.repeat)return;
+  desired=e.key==='ArrowRight'?1:-1;stroke(desired);animate(160);
+ }
+});
+window.addEventListener('keyup',e=>{
+ if(e.code==='Space')release('space');
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&held===null){desired=0;animate(180)}
+});
+function newCup(){
+ reset();
+ tool.focus({preventScroll:true});
+}
+go.addEventListener('click',()=>{if(phase==='done')newCup();else if(phase==='pour')startWhisk()});
+repeat.addEventListener('click',startWhisk);
+el('reset').addEventListener('click',newCup);
+reset();
+</script>
+</body>
+</html>
